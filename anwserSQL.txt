@@ -1,0 +1,27 @@
+Question 1) display all columns and all rows from the posts table.
+Answer 1: SELECT * FROM `posts`;
+
+Question 2) show the post titles along with the corresponding author’s name.
+Answer 2: SELECT p.title, u.name as author_name FROM posts p INNER JOIN users u ON p.author_id=u.id;
+
+Question 3) Inserts a new row into the posts table with the "My new value for user 2" values for author_id = 2.
+Answer 3: INSERT INTO `posts` (`title`, `slug`, `body`, `author_id`) VALUES ('Fourth Post', 'fourth-post', 'This is the fourth post content', '2');
+
+Question 4) change the title of the post with id = 1 to 'Updated First Post'.
+Answer 4: UPDATE `posts` SET `title` = 'Updated First Post' WHERE `posts`.`id` = 1;
+
+Question 5)  Find the number of posts written by each author.
+Answer 5: SELECT u.name, COUNT(p.id) AS total_posts FROM users u INNER JOIN posts p ON u.id = p.author_id GROUP BY p.author_id;
+
+Question 6)  display the newest posts first .
+Answer 6: SELECT * FROM posts ORDER BY created_at DESC;
+
+Question 7)  display the newest two (02) posts.
+Answer 7: SELECT * FROM posts ORDER BY created_at DESC LIMIT 2;
+
+Question 8) show only those posts that have comments.
+Answer 8: SELECT p.title,p.slug,c.body as comment FROM posts p INNER JOIN comments c ON p.id=c.post_id;
+
+Question 9) display multiple tags of a single post as comma-separated values.
+Answer 9: SELECT p.id, p.title, GROUP_CONCAT(t.name SEPARATOR ', ') AS tag_names FROM posts p INNER JOIN post_tag pt ON p.id = pt.post_id INNER JOIN tags t ON pt.tag_id = t.id GROUP BY p.id, p.title;
+
